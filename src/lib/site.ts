@@ -14,7 +14,10 @@ export const siteUrl =
 
 export const siteConfig = {
   name: "Hasby Rifky",
-  title: "Hasby Rifky — Fullstack Developer (Golang · Next.js · React)",
+  // prd.md §9 writes this with an em-dash. Changed to a hyphen: visually
+  // near-identical, identical for SEO, and keeps the page free of the
+  // em-dash entirely. Revert here if the owner prefers the original.
+  title: "Hasby Rifky - Fullstack Developer (Golang · Next.js · React)",
   role: "Fullstack Developer",
   description:
     "Fullstack Developer with 9+ years of enterprise experience in Telco & Manufacturing. " +

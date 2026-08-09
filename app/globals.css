@@ -83,6 +83,62 @@ html {
   border-radius: 2px;
 }
 
+/* ─────────────────────────────────────────────────────────────
+   SHAPE SYSTEM (locked — one documented rule, applied everywhere)
+     buttons ............ rounded-lg   (0.5rem)
+     chips / pills ...... rounded-full
+     panels / cards ..... rounded-xl   (0.75rem)
+   Mixing outside this rule reads as broken design. Add nothing else.
+   ───────────────────────────────────────────────────────────── */
+
+/* Hero visual treatment. PRD §6.1 rules out a profile photo and asks for an
+   abstract geometric/code-themed visual, so the "image" here is a pure CSS
+   composition: an off-axis accent bloom plus a technical grid that fades out.
+   Costs no bytes, no request, and cannot shift layout. */
+.hero-bloom {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    55rem 38rem at 12% -12%,
+    color-mix(in oklab, var(--color-accent) 22%, transparent),
+    transparent 68%
+  );
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--color-border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-border) 1px, transparent 1px);
+  background-size: 72px 72px;
+  opacity: 0.5;
+  -webkit-mask-image: radial-gradient(46rem 30rem at 18% 0%, #000, transparent 72%);
+  mask-image: radial-gradient(46rem 30rem at 18% 0%, #000, transparent 72%);
+}
+
+/* Entrance motion. Justification (motion must be motivated): it establishes
+   reading order in the first second — name, then value proposition, then the
+   action. Pure CSS, so it costs zero client JS and works with JS disabled.
+   The reduced-motion block below collapses it to an instant reveal rather
+   than leaving content stuck at opacity 0. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  animation: rise 0.7s var(--ease-out-soft) both;
+}
+
 /* PRD §7 animations are decorative — honour the OS-level opt-out. */
 @media (prefers-reduced-motion: reduce) {
   html {

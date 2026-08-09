@@ -54,7 +54,7 @@ Tracked in [`docs/architecture.md`](docs/architecture.md) §13.
 
 - [x] **Phase 0** — Foundation: repo, Vercel, scaffold, tokens, base components
 - [x] **Phase 1** — Content layer (`src/content/*`)
-- [ ] **Phase 2** — Static sections (Hero, About, Skills, Experience)
+- [x] **Phase 2** — Static sections (Hero, About, Skills, Experience)
 - [ ] **Phase 3** — Portfolio cards + confidentiality branch
 - [ ] **Phase 4** — Interactive (nav, contact form, scroll reveal)
 - [ ] **Phase 5** — SEO & analytics

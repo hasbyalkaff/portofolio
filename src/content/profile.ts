@@ -34,7 +34,7 @@ export const profile = {
   /** About narrative — prd.md §6.2 asks for ~3–4 sentences. */
   bio: [
     "I'm a Fullstack Developer based in Palembang, Indonesia, with 9+ years of experience building enterprise web applications end to end.",
-    "Most of my work has been internal platforms for the Telecommunications and Manufacturing industries — near real-time monitoring dashboards, automated executive reporting, and business systems that replace manual spreadsheet workflows.",
+    "Most of my work has been internal platforms for the Telecommunications and Manufacturing industries: near real-time monitoring dashboards, automated executive reporting, and business systems that replace manual spreadsheet workflows.",
     "I work primarily in Golang on the backend and Next.js, React, and TypeScript on the frontend, backed by PostgreSQL, SQL Server, and MySQL.",
     "I'm currently open to full-time, remote, and freelance opportunities.",
   ],

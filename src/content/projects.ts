@@ -28,7 +28,7 @@ export const projects: readonly Project[] = [
       "MySQL",
     ],
     summary:
-      "Internal enterprise platform for near real-time equipment monitoring, threshold-based alerting, trend analysis, and automated executive reporting — replacing manual spreadsheet workflows.",
+      "Internal enterprise platform for near real-time equipment monitoring, threshold-based alerting, trend analysis, and automated executive reporting, replacing manual spreadsheet workflows.",
     highlights: [
       "Equipment heatmap refreshed every 15 minutes with threshold-based abnormality detection",
       "Automated Month-to-Date and Year-to-Date production and efficiency reporting",
