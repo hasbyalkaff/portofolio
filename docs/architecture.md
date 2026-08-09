@@ -473,11 +473,17 @@ PRD targets: **Lighthouse ≥ 90**, **≤ 2s on 4G mobile**.
 
 | Metric | Budget | Enforced by |
 |---|---|---|
-| First-load JS (gzip) | < 100 KB | `next build` output review each PR |
+| First-load JS (gzip) | < 160 KB | `npm run bundle` — fails with exit 1 when exceeded |
 | LCP | < 2.0s | Speed Insights field data |
 | CLS | < 0.05 | `next/font` + explicit image dimensions |
 | INP | < 200ms | Minimal client JS |
 | Total page weight | < 500 KB | Asset review |
+
+> **Budget revised at Phase 0 against a real build.** The original < 100 KB figure was written before measurement and is **not achievable** — Next.js 16 + React 19.2 costs **129.8 KB gzipped on an empty page with zero client components**. The budget is now 160 KB, which is the measured framework baseline plus ~30 KB of headroom for the three client leaves in §3.3. If that headroom is exhausted, the fix is removing client components, not raising the number again.
+>
+> Two things keep this from being alarming: every script tag is `async`, and the page content is in the prerendered HTML — so **LCP does not wait on JavaScript**. First-load JS is a proxy metric here; the binding targets are the PRD's Lighthouse ≥ 90 and ≤ 2s on 4G, verified in Phase 6.
+>
+> The report also excludes the ~38.7 KB `noModule` legacy polyfill chunk, which only non-ES-module browsers download. Counting it would overstate the cost for every browser we actually target.
 
 ### 9.2 Mechanisms
 

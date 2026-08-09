@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────
+   DESIGN TOKENS — single source of visual truth.
+   No hex value may appear anywhere else in the codebase.
+   Ref: docs/architecture.md §5.2 · docs/prd.md §7
+
+   Tailwind v4 is CSS-first: there is NO tailwind.config.js.
+   The token PREFIX decides which utilities get generated:
+     --color-*     → bg-* / text-* / border-*
+     --container-* → max-w-*
+     --font-*      → font-*
+     --ease-*      → ease-*
+   A value in the wrong namespace generates nothing, silently.
+   ───────────────────────────────────────────────────────────── */
+
+@theme {
+  /* Surfaces — PRD §7 dark #0d1117 range */
+  --color-bg: #0d1117;
+  --color-surface: #161b22;
+  --color-surface-hover: #1c2129;
+
+  /* Borders. `border` is a subtle divider (1.55:1 — decorative only).
+     `border-strong` is for real UI boundaries such as inputs,
+     where WCAG requires >= 3:1 (measured 4.12:1 on --color-bg). */
+  --color-border: #30363d;
+  --color-border-strong: #6e7681;
+
+  /* Text — measured against --color-bg */
+  --color-fg: #e6edf3; /* 16.0:1 — AAA */
+  --color-fg-muted: #8b949e; /*  6.2:1 — AA  */
+
+  /* Accent — PRD §7 indigo, split by ROLE because one hex cannot
+     pass contrast in every position. Measured on --color-bg:
+       accent        #6366f1  4.24:1 as text  → FAILS AA, decorative use only
+       accent-strong #4f46e5  6.28:1 vs white → solid buttons, white label
+       accent-text   #818cf8  6.35:1 as text  → any accent-colored TEXT
+     Never use --color-accent for text or for a button background. */
+  --color-accent: #6366f1;
+  --color-accent-strong: #4f46e5;
+  --color-accent-strong-hover: #4338ca;
+  --color-accent-text: #818cf8;
+  --color-accent-subtle: #6366f11a;
+
+  /* Typography — bound to the next/font variable in @theme inline below */
+
+  /* Layout — PRD §7 ~1200px content area.
+     max-w-* resolves against --container-*, NOT --spacing-*. */
+  --container-content: 1200px;
+
+  /* Motion — PRD §7 subtle fade/slide only */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Dark is the only theme — PRD §10 puts the light/dark toggle out of scope.
+   color-scheme makes native controls, scrollbars and form widgets render
+   dark without any extra styling. */
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-fg);
+}
+
+/* Anchor navigation (#home, #about, …) must not slide section headings
+   under a future sticky nav. scroll-padding reserves that space. */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+/* Every interactive element gets a visible, high-contrast focus ring.
+   :focus-visible keeps it off mouse clicks and on for keyboard users. */
+:focus-visible {
+  outline: 2px solid var(--color-accent-text);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* PRD §7 animations are decorative — honour the OS-level opt-out. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
