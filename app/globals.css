@@ -159,8 +159,18 @@ summary {
   }
 }
 
+/* Longhand, NOT the `animation:` shorthand, and this matters.
+   The shorthand resets every animation-* property it does not mention,
+   including animation-delay. This rule is unlayered CSS, so it outranks
+   Tailwind's `@layer utilities` regardless of source order — a shorthand here
+   would silently zero out the `[animation-delay:80ms]` utilities that stagger
+   the hero, and the whole entrance would fire at once. Leaving delay
+   undeclared lets those utilities through. */
 .rise {
-  animation: rise 0.7s var(--ease-out-soft) both;
+  animation-name: rise;
+  animation-duration: 0.7s;
+  animation-timing-function: var(--ease-out-soft);
+  animation-fill-mode: both;
 }
 
 /* Scroll reveal, implemented with native CSS scroll-driven animation rather

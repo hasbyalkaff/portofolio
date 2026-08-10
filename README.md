@@ -45,6 +45,7 @@ See [`.env.example`](.env.example).
 - **Content lives in `src/content/`**, never inline in JSX. Components take data as props.
 - **Server Components by default.** `"use client"` lives on exactly four modules — `SiteNav`, `ContactForm`, `useScrollSpy`, `ClickTracker` — and only on the smallest leaf, never a section wrapper. `Reveal` is deliberately **not** one of them: architecture.md §3.3 planned it as an IntersectionObserver client component, but it ships as a server component driving a CSS `animation-timeline: view()` reveal, so it costs no client JS and has no JS-disabled failure mode.
 - **No hex values outside `app/globals.css`.** Add a token instead. Tailwind v4 is CSS-first — there is no `tailwind.config.js`. The one exception is `themeColor` in `app/layout.tsx`, which Next serializes at build time and cannot read from a CSS custom property; keep it in step with `--color-bg`.
+- **No inline `style` attributes.** They are what forces `style-src 'unsafe-inline'` into the CSP. Use an arbitrary-property class (`[animation-delay:80ms]`) instead. Related trap: never use the `animation:` shorthand in `globals.css` for something a utility also sets — unlayered CSS outranks `@layer utilities`, so the shorthand silently resets `animation-delay` and the hero stagger collapses. `.rise` uses longhand for exactly this reason.
 - **Accent has three roles:** `accent` (decorative only), `accent-strong` (button backgrounds), `accent-text` (accent-coloured text). Using `accent` for text fails WCAG AA.
 - **`danger` is the only non-accent hue,** and it is semantic: form validation, nothing else. Reusing indigo for both "this link is active" and "this field is wrong" would make the accent ambiguous.
 - **Analytics events are never raw strings.** Add the event to `EVENTS` in `src/lib/analytics.ts`, then put `data-track={EVENTS.x}` on the markup. `ClickTracker` is one delegated listener that drops any name not in `EVENTS`, so sections stay server components and the dashboard only ever contains events we defined.
@@ -60,7 +61,51 @@ Tracked in [`docs/architecture.md`](docs/architecture.md) §13.
 - [x] **Phase 3** — Portfolio cards + confidentiality branch
 - [x] **Phase 4** — Interactive (nav, contact form, scroll reveal)
 - [x] **Phase 5** — SEO & analytics (metadata, OG image, sitemap, robots, JSON-LD, events)
-- [ ] **Phase 6** — Hardening (Lighthouse, a11y, CSP)
+- [x] **Phase 6** — Hardening (Lighthouse, a11y, CSP)
+
+### Lighthouse
+
+Measured on mobile against `next start` with a production-env build
+(`VERCEL_ENV=production`), which matters: the `robots.txt` preview branch
+otherwise scores SEO 66 with "blocked from indexing", and that is the header
+doing its job, not a regression.
+
+| Category | Score |
+|---|---|
+| Performance | 97 |
+| Accessibility | 100 |
+| Best Practices | 96 |
+| SEO | 100 |
+
+FCP 0.9s · LCP 2.5s · TBT 40ms · CLS 0. No horizontal scroll at 375px or
+320px, and no element overflows the viewport at either width.
+
+**LCP is the one number short of its internal budget** (architecture.md §9.1
+wants < 2.0s; lab simulated is 2.5s). The PRD's binding gate is Lighthouse
+>= 90, which passes. The lever, if it ever needs pulling, is the hero
+entrance: `.rise` uses `animation-fill-mode: both`, so hero text starts at
+opacity 0 and Lighthouse attributes LCP to the unanimated nav instead.
+Dropping the animation from the `<h1>` would improve the metric at the cost
+of the effect PRD §7 asked for. Confirm against Speed Insights field data
+before trading design for a lab number.
+
+### Content-Security-Policy
+
+`script-src` carries `'unsafe-inline'` and this is deliberate — see the long
+comment in `next.config.ts`. Short version: Next's prerendered HTML has two
+inline bootstrap scripts, removing them means per-request nonces, and nonces
+force the route off static prerendering and out of the CDN edge cache. That
+trades ADR-002 and the 4G target for protection this page cannot use, because
+nothing here renders user-controlled input: no search params, no user content,
+and the single `dangerouslySetInnerHTML` is our own typed JSON-LD.
+
+What the policy does enforce: `connect-src` pins outbound requests to
+Formspree and Vercel's beacons, `style-src` is strict, and
+`object-src`/`base-uri`/`frame-ancestors` close off plugin embedding, base-tag
+hijacking and clickjacking. **If a route is ever added that reflects input,
+revisit `script-src` first.**
+
+Verified with zero CSP violations in Chrome against a production build.
 
 ### Notes on the SEO surface
 
