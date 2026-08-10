@@ -105,7 +105,20 @@ Formspree and Vercel's beacons, `style-src` is strict, and
 hijacking and clickjacking. **If a route is ever added that reflects input,
 revisit `script-src` first.**
 
-Verified with zero CSP violations in Chrome against a production build.
+`'unsafe-eval'` is added **in development only**. `headers()` serves `next dev`
+too, and React's development build needs `eval()` for its debugging features;
+without it the dev console reports "eval() is not supported in this
+environment". React never uses `eval()` in a production build, so the
+allowance must not leak. Do not unify the two policies. If you touch
+`script-src`, check both:
+
+```bash
+npm run dev   & curl -sI localhost:3000 | grep -io "script-src[^;]*"  # expect 'unsafe-eval'
+npm run build && npx next start & curl -sI localhost:3000 | grep -io "script-src[^;]*"  # expect NO 'unsafe-eval'
+```
+
+Verified with zero CSP violations in Chrome against both a development and a
+production build.
 
 ### Notes on the SEO surface
 

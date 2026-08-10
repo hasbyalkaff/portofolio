@@ -25,14 +25,29 @@ import type { NextConfig } from "next";
  *     base-tag hijacking and clickjacking
  *
  * If a route is ever added that reflects input, revisit script-src FIRST.
+ *
+ * WHY 'unsafe-eval' IS ADDED IN DEVELOPMENT ONLY
+ *
+ * headers() serves `next dev` as well as production, and React's development
+ * build needs eval() for its debugging machinery (reconstructing call stacks
+ * across environments). Without it the dev console reports "eval() is not
+ * supported in this environment" and those features silently stop working.
+ * React never uses eval() in a production build, so the allowance must not
+ * leak past the dev server — verify with `curl -I` against `next start` if you
+ * touch this.
  */
+
+/** Compared against "development" so an unset NODE_ENV fails closed onto the
+    strict policy rather than quietly enabling eval. */
+const isDev = process.env.NODE_ENV === "development";
+
 const csp = [
   "default-src 'self'",
 
   // See the note above. va.vercel-scripts.com is where the analytics and
   // speed-insights scripts come from when they are not proxied same-origin
   // (dev, and non-Vercel hosting); production serves them from /_vercel/*.
-  "script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://va.vercel-scripts.com`,
 
   // Strict: no inline style attributes remain on the page.
   "style-src 'self'",
