@@ -3,6 +3,7 @@ import { Section } from "@/components/layout/Section";
 import { Button } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { profile } from "@/content/profile";
+import { EVENTS } from "@/lib/analytics";
 
 /**
  * About — trust through a short narrative (prd.md §6.2).
@@ -56,6 +57,7 @@ export function About() {
             <Button
               href={profile.cvPath}
               download={profile.cvDownloadName}
+              data-track={EVENTS.cvDownload}
               className="mt-6 w-full"
             >
               <DownloadSimple size={18} weight="bold" aria-hidden="true" />

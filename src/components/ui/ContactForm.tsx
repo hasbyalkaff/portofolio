@@ -6,7 +6,9 @@ import {
   PaperPlaneTilt,
   WarningCircle,
 } from "@phosphor-icons/react/dist/ssr";
+import { track } from "@vercel/analytics";
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { EVENTS } from "@/lib/analytics";
 import { Button } from "./Button";
 
 type Status = "idle" | "submitting" | "success" | "error";
@@ -141,6 +143,11 @@ export function ContactForm({
       });
 
       if (response.ok) {
+        // Tracked here rather than via data-track on the submit button: a
+        // click is not a lead. Only a delivered message is, and counting
+        // clicks would inflate the one number this dashboard exists to
+        // answer. Ref: docs/architecture.md §10
+        track(EVENTS.contactSubmit);
         form.reset();
         setErrors({});
         setWasSubmitted(false);

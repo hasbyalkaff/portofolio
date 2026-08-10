@@ -15,7 +15,7 @@ import { Skills } from "@/components/sections/Skills";
  */
 export default function Page() {
   return (
-    <main className="flex-1">
+    <main id="main-content" className="flex-1">
       <Hero />
       <About />
       <Skills />

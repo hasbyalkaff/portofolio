@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Hasby Rifky">
+  <!--
+    Favicon monogram. Drawn as geometry rather than an <svg><text> element on
+    purpose: a favicon is rendered outside the page, so it cannot inherit the
+    Inter webfont and <text> would fall back to whatever the OS supplies.
+
+    Two initials are illegible at 16px, so this is a single H.
+
+    The two hex values below duplicate --color-accent-strong and #ffffff from
+    globals.css. A favicon cannot read CSS custom properties from the document
+    that references it, so this and `themeColor` in layout.tsx are the only
+    places brand colour is restated. Keep them in step.
+  -->
+  <rect width="32" height="32" rx="7" fill="#4f46e5" />
+  <path
+    d="M10 9h3.5v5.5h5V9H22v14h-3.5v-5.5h-5V23H10Z"
+    fill="#ffffff"
+  />
+</svg>

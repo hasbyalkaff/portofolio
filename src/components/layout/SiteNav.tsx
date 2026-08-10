@@ -78,8 +78,23 @@ export function SiteNav() {
     <header className="sticky top-0 z-40 border-b border-border bg-bg/85 backdrop-blur-md">
       <Container>
         <nav aria-label="Primary" className="flex h-16 items-center justify-between">
+          {/* Root-relative, not bare fragments. This nav renders from the
+              root layout, so it is also on the 404 page — a bare "#about"
+              there resolves against a document with no sections and does
+              nothing. "/#about" works from any route, and from the home page
+              it is still a same-document fragment jump, not a reload. */}
+          {/* next/link is deliberately not used for any nav item. These are
+              in-page anchors on a single-route site, so what we want is the
+              browser's own fragment navigation: it ships no JavaScript and it
+              honours `scroll-padding-top`, which is what keeps a section
+              heading clear of the sticky bar. Routing through next/link would
+              replace that with a programmatic scroll for no gain. The rule
+              only fires here because the other six hrefs are template
+              literals it cannot resolve statically; the reasoning covers all
+              seven. */}
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
           <a
-            href="#home"
+            href="/#home"
             className="rounded-lg text-base font-semibold tracking-tight text-fg"
           >
             Hasby Rifky
@@ -91,7 +106,7 @@ export function SiteNav() {
               return (
                 <li key={item.id}>
                   <a
-                    href={`#${item.id}`}
+                    href={`/#${item.id}`}
                     /* "location" rather than "page": these are positions
                        within one document, not separate pages. */
                     aria-current={isActive ? "location" : undefined}
@@ -154,7 +169,7 @@ export function SiteNav() {
                 return (
                   <li key={item.id}>
                     <a
-                      href={`#${item.id}`}
+                      href={`/#${item.id}`}
                       onClick={() => setIsOpen(false)}
                       aria-current={isActive ? "location" : undefined}
                       className={`flex items-center gap-3 rounded-lg px-3 py-3 text-base transition-colors duration-200 ${

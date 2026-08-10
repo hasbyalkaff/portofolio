@@ -23,6 +23,25 @@ export const siteConfig = {
     "Fullstack Developer with 9+ years of enterprise experience in Telco & Manufacturing. " +
     "Specialized in Golang, Next.js, and React. Open to full-time, remote, and freelance opportunities.",
   locale: "en_US",
+
+  /**
+   * Shorter than the meta description on purpose. Link previews truncate
+   * hard, and a sentence cut mid-clause in a WhatsApp or LinkedIn card reads
+   * as broken. Ref: prd.md §9.
+   */
+  ogDescription:
+    "9+ years building enterprise web applications. Golang · Next.js · React.",
+
+  /**
+   * prd.md §9. Kept because they cost nothing and still carry a little
+   * weight on non-Google engines; Google has ignored this tag since 2009.
+   */
+  keywords: [
+    "Fullstack Developer Indonesia",
+    "Golang Developer Indonesia",
+    "Next.js Developer Indonesia",
+    "Remote Fullstack Developer",
+  ],
 } as const;
 
 /** Drives both the in-page nav and the section id contract. Ref: prd.md §5 */

@@ -2,6 +2,7 @@ import { GithubLogo, LinkedinLogo } from "@phosphor-icons/react/dist/ssr";
 import { Container } from "@/components/layout/Container";
 import { contact } from "@/content/contact";
 import { profile } from "@/content/profile";
+import { EVENTS } from "@/lib/analytics";
 
 /**
  * Site footer. Server component.
@@ -29,6 +30,7 @@ export function SiteFooter() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub profile"
+              data-track={EVENTS.githubClick}
               className="inline-flex size-11 items-center justify-center rounded-lg text-fg-muted transition-colors duration-200 hover:bg-surface hover:text-fg"
             >
               <GithubLogo size={20} weight="bold" aria-hidden="true" />
@@ -38,6 +40,7 @@ export function SiteFooter() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn profile"
+              data-track={EVENTS.linkedinClick}
               className="inline-flex size-11 items-center justify-center rounded-lg text-fg-muted transition-colors duration-200 hover:bg-surface hover:text-fg"
             >
               <LinkedinLogo size={20} weight="bold" aria-hidden="true" />

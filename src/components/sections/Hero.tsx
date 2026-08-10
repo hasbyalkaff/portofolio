@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/Button";
 import { TechChip } from "@/components/ui/TechChip";
 import { contact } from "@/content/contact";
 import { profile } from "@/content/profile";
+import { EVENTS } from "@/lib/analytics";
 
 /**
  * Hero — the 5-second read (prd.md §4, §6.1).
@@ -70,7 +71,13 @@ export function Hero() {
           className="rise mt-10 flex flex-wrap items-center gap-3"
           style={{ animationDelay: "320ms" }}
         >
-          <Button href={profile.cvPath} download={profile.cvDownloadName}>
+          {/* data-track is picked up by the delegated ClickTracker, so this
+              stays a server component. Ref: docs/architecture.md §10 */}
+          <Button
+            href={profile.cvPath}
+            download={profile.cvDownloadName}
+            data-track={EVENTS.cvDownload}
+          >
             <DownloadSimple size={18} weight="bold" aria-hidden="true" />
             Download CV
           </Button>
@@ -86,6 +93,7 @@ export function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub profile"
+              data-track={EVENTS.githubClick}
               className="inline-flex size-11 items-center justify-center rounded-lg text-fg-muted transition-colors duration-200 hover:bg-surface hover:text-fg"
             >
               <GithubLogo size={22} weight="bold" aria-hidden="true" />
@@ -95,6 +103,7 @@ export function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn profile"
+              data-track={EVENTS.linkedinClick}
               className="inline-flex size-11 items-center justify-center rounded-lg text-fg-muted transition-colors duration-200 hover:bg-surface hover:text-fg"
             >
               <LinkedinLogo size={22} weight="bold" aria-hidden="true" />
