@@ -42,6 +42,15 @@
   --color-accent-text: #818cf8;
   --color-accent-subtle: #6366f11a;
 
+  /* The one non-accent hue on the page, and it is semantic rather than
+     decorative: form validation. Reusing indigo for both "this link is
+     active" and "this field is wrong" would make the accent ambiguous.
+     Measured 7.55:1 on --color-bg and 6.74:1 on --color-surface, where the
+     form panel actually sits — AA for text, and well past the 3:1 an input
+     border needs. Colour is never the only signal: every error carries an
+     icon and a sentence too. */
+  --color-danger: #ff7b72;
+
   /* Typography — bound to the next/font variable in @theme inline below */
 
   /* Layout — PRD §7 ~1200px content area.
@@ -83,9 +92,24 @@ html {
   border-radius: 2px;
 }
 
+/* Touch defaults, applied once here rather than remembered per component.
+   `manipulation` drops the ~300ms double-tap-zoom wait without disabling
+   pinch zoom, and the grey flash Android paints on tap is replaced by the
+   hover/active styling each control already defines. */
+a,
+button,
+label,
+input,
+select,
+textarea,
+summary {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
 /* ─────────────────────────────────────────────────────────────
    SHAPE SYSTEM (locked — one documented rule, applied everywhere)
-     buttons ............ rounded-lg   (0.5rem)
+     buttons / inputs ... rounded-lg   (0.5rem)
      chips / pills ...... rounded-full
      panels / cards ..... rounded-xl   (0.75rem)
    Mixing outside this rule reads as broken design. Add nothing else.
@@ -137,6 +161,27 @@ html {
 
 .rise {
   animation: rise 0.7s var(--ease-out-soft) both;
+}
+
+/* Scroll reveal, implemented with native CSS scroll-driven animation rather
+   than an IntersectionObserver client component (a deviation from
+   architecture.md §3.3, in the cheaper direction).
+   Three things this buys:
+     1. zero client JS,
+     2. no flash-of-hidden-content and no JS-disabled failure mode, because
+        the hidden state only exists where the feature is supported,
+     3. it runs off the main thread.
+   Browsers without animation-timeline (Firefox today) simply render the
+   content visible and unanimated, which is a fine outcome, not a fallback
+   that needs building. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 8% cover 30%;
+    }
+  }
 }
 
 /* PRD §7 animations are decorative — honour the OS-level opt-out. */

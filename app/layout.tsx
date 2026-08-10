@@ -1,5 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { SiteNav } from "@/components/layout/SiteNav";
 import { siteConfig, siteUrl } from "@/lib/site";
 import "./globals.css";
 
@@ -29,6 +31,20 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
+/**
+ * themeColor paints the mobile browser chrome to match the page, so the
+ * address bar stops reading as a light band above a dark site. It has to be
+ * a literal here — Next serializes this at build time and cannot read a CSS
+ * custom property — so it is the one hex outside globals.css, and it must be
+ * kept in step with `--color-bg`.
+ *
+ * No maximumScale / userScalable: pinch zoom stays available.
+ */
+export const viewport: Viewport = {
+  themeColor: "#0d1117",
+  colorScheme: "dark",
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${inter.variable} h-full antialiased`}>
@@ -39,7 +55,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
+        <SiteNav />
         {children}
+        <SiteFooter />
       </body>
     </html>
   );

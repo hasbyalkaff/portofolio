@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Reveal } from "@/components/ui/Reveal";
 import { Container } from "./Container";
 
 /**
@@ -23,7 +24,9 @@ export function Section({
       aria-labelledby={`${id}-heading`}
       className={`py-20 sm:py-28 ${className}`}
     >
-      <Container>{children}</Container>
+      <Container>
+        <Reveal>{children}</Reveal>
+      </Container>
     </section>
   );
 }

@@ -4,6 +4,12 @@ import type { ContactChannel } from "./types";
 
 const WHATSAPP_E164 = "6282177778701";
 
+/**
+ * Inlined at build time by Next. Absent means the deploy was configured
+ * wrong — the form must then say so and offer email, never POST into a void.
+ */
+const FORMSPREE_ID = process.env.NEXT_PUBLIC_FORMSPREE_ID;
+
 export const contact = {
   email: "hasbyalkaff@gmail.com",
   whatsapp: {
@@ -18,8 +24,14 @@ export const contact = {
    * Formspree form id. Public by design — it accepts submissions and exposes
    * no data, so it is safe in the client bundle. Kept in env so the endpoint
    * can be swapped without a code change. (docs/architecture.md §7.3, §11.3)
+   *
+   * `null` when the env var is missing, which ContactForm renders as a
+   * direct-email panel. A form that silently posts to a 404 loses leads
+   * without anyone finding out.
    */
-  formspreeEndpoint: `https://formspree.io/f/${process.env.NEXT_PUBLIC_FORMSPREE_ID ?? ""}`,
+  formspreeEndpoint: FORMSPREE_ID
+    ? `https://formspree.io/f/${FORMSPREE_ID}`
+    : null,
 
   /** Prefilled WhatsApp CTA — prd.md §6.6 "Schedule a Discussion". */
   scheduleHref: `https://wa.me/${WHATSAPP_E164}?text=${encodeURIComponent(
